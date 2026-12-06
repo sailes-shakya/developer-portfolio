@@ -52,9 +52,22 @@ function Hero() {
 
       <h1 id="hero-title" className="m-0 mt-7 max-w-[960px] text-[clamp(28px,4vw,52px)] font-semibold leading-[1.2] tracking-[-0.03em]">
         I build{" "}
-        <span aria-hidden="true" className="inline-block h-[0.95em] w-[0.7em] -rotate-6 rounded-[10px] border-[3px] border-ink bg-[#2F5D50] align-middle" />{" "}
+        <span aria-hidden="true" className="relative inline-block h-[1.05em] w-[0.56em] -rotate-6 overflow-hidden rounded-[0.12em] border-[0.06em] border-ink bg-ink align-middle shadow-md">
+          <Image src="/screens/satark/screen-only.jpg" alt="" fill sizes="40px" className="object-cover object-top" />
+        </span>{" "}
         iPhone and Android apps for{" "}
-        <span aria-hidden="true" className="inline-block h-[0.8em] w-[1em] rotate-[5deg] rounded-xl bg-[#FFD66B] align-middle" />{" "}
+        <span aria-hidden="true" className="inline-flex rotate-[4deg] align-middle">
+          {["/icons/fleetpanda.png", "/logos/himalayan-java.png", "/icons/enabley.png"].map((src, i) => (
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              width={64}
+              height={64}
+              className={`h-[0.82em] w-[0.82em] rounded-[0.2em] border-[0.05em] border-white object-cover shadow-md ${i ? "-ml-[0.3em]" : ""}`}
+            />
+          ))}
+        </span>{" "}
         your business, with 9+ years of experience behind them.
       </h1>
 
