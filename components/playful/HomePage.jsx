@@ -91,16 +91,16 @@ function Hero() {
 function WorkVisual({ work }) {
   if (work.screens?.length) {
     return (
-      <div className="flex aspect-[4/3] items-end justify-center gap-3 overflow-hidden rounded-md px-6 pt-8" style={{ background: work.color }}>
+      <div className="flex aspect-[4/3] items-center justify-center gap-3 overflow-hidden rounded-md px-6" style={{ background: work.color }}>
         {work.screens.slice(0, 3).map((src, i) => (
           <Image
             key={src}
             src={src}
             alt={`${work.name} app screen ${i + 1}`}
-            width={360}
-            height={780}
+            width={343}
+            height={745}
             sizes="(min-width: 768px) 180px, 30vw"
-            className="h-auto w-[30%] rounded-t-2xl shadow-xl"
+            className="h-auto max-h-[90%] w-auto max-w-[30%] rounded-2xl shadow-xl"
           />
         ))}
       </div>
