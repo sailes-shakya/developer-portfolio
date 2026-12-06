@@ -21,39 +21,48 @@ async function sendEmail({ apiKey, from, to, replyTo, subject, html, text }) {
   return res.json();
 }
 
-function ownerEmail({ name, email, phone, message }) {
+function ownerEmail(d) {
+  const { name, email, phone, message } = d;
   const rows = [
+    ["Package", d.package || "Not sure yet"],
     ["Name", name],
     ["Email", email],
     ["Phone / WhatsApp", phone || "Not given"],
+    ["Business", d.business || "Not given"],
+    ["App type", d.appType || "Not given"],
+    ["Platforms", d.platforms.join(", ") || "Not given"],
+    ["Features", d.features.join(", ") || "Not given"],
+    ["Designs", d.designs || "Not sure"],
+    ["Timeline", d.timeline || "Not sure"],
+    ["Budget", d.budget || "Not given"],
   ];
   const html = `
     <div style="font-family:Arial,sans-serif;font-size:15px;color:#17181B;line-height:1.5">
-      <h2 style="margin:0 0 16px">New project enquiry</h2>
+      <h2 style="margin:0 0 16px">New quote request</h2>
       <table style="border-collapse:collapse">${rows
         .map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#5B5E66">${k}</td><td style="padding:4px 0">${escapeHtml(v)}</td></tr>`)
         .join("")}</table>
-      <h3 style="margin:20px 0 8px">What the app should do</h3>
+      <h3 style="margin:20px 0 8px">Project details</h3>
       <p style="margin:0;white-space:pre-wrap">${escapeHtml(message)}</p>
       <p style="margin:24px 0 0;color:#5B5E66">Reply to this email to answer ${escapeHtml(name)} directly.</p>
     </div>`;
-  const text = `New project enquiry\n\nName: ${name}\nEmail: ${email}\nPhone / WhatsApp: ${phone || "Not given"}\n\nWhat the app should do:\n${message}`;
-  return { subject: `New project enquiry from ${name}`, html, text };
+  const text = `New quote request\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nProject details:\n${message}`;
+  return { subject: `Quote request: ${d.package || "Not sure yet"} from ${name}`, html, text };
 }
 
-function clientEmail({ name, message }) {
+function clientEmail({ name, message, package: pkg }) {
   const first = name.split(/\s+/)[0];
   const html = `
     <div style="font-family:Arial,sans-serif;font-size:15px;color:#17181B;line-height:1.6">
       <p style="margin:0 0 12px">Hi ${escapeHtml(first)},</p>
-      <p style="margin:0 0 12px">Thanks for getting in touch. I've received your message and will reply within a day.</p>
+      <p style="margin:0 0 12px">Thanks for your quote request${pkg && pkg !== "Not sure yet" ? ` for the <strong>${escapeHtml(pkg)}</strong> package` : ""}. I'll reply within a day with questions or a fixed quote.</p>
       <p style="margin:0 0 12px">If it's urgent, message me on WhatsApp: <a href="${siteConfig.whatsapp}">${siteConfig.phone}</a>.</p>
-      <p style="margin:0 0 4px;color:#5B5E66">Your message:</p>
+      <p style="margin:0 0 4px;color:#5B5E66">Your project details:</p>
       <blockquote style="margin:0 0 16px;padding:8px 12px;border-left:3px solid #E2E2DE;color:#45484F;white-space:pre-wrap">${escapeHtml(message)}</blockquote>
       <p style="margin:0">Sailesh Shakya<br><span style="color:#5B5E66">Mobile app developer, ${siteConfig.location}</span></p>
     </div>`;
-  const text = `Hi ${first},\n\nThanks for getting in touch. I've received your message and will reply within a day.\n\nIf it's urgent, message me on WhatsApp: ${siteConfig.phone}\n\nYour message:\n${message}\n\nSailesh Shakya\nMobile app developer, ${siteConfig.location}`;
-  return { subject: "Thanks, I've got your message", html, text };
+  const text = `Hi ${first},\n\nThanks for your quote request${pkg && pkg !== "Not sure yet" ? ` for the ${pkg} package` : ""}. I'll reply within a day with questions or a fixed quote.\n\nIf it's urgent, message me on WhatsApp: ${siteConfig.phone}\n\nYour project details:\n${message}\n\nSailesh Shakya\nMobile app developer, ${siteConfig.location}`;
+  return { subject: "Thanks, I've got your quote request", html, text };
 }
 
 export async function POST(request) {
@@ -87,7 +96,21 @@ export async function POST(request) {
     return NextResponse.json({ success: false, message: "Contact form is not configured." }, { status: 503 });
   }
 
-  const data = { name, email, phone, message };
+  const list = (v) => (Array.isArray(v) ? v.map((x) => clean(x, 60)).filter(Boolean).slice(0, 12) : []);
+  const data = {
+    name,
+    email,
+    phone,
+    message,
+    package: clean(payload.package, 60),
+    business: clean(payload.business, 120),
+    appType: clean(payload.appType, 60),
+    platforms: list(payload.platforms),
+    features: list(payload.features),
+    designs: clean(payload.designs, 60),
+    timeline: clean(payload.timeline, 60),
+    budget: clean(payload.budget, 80),
+  };
 
   try {
     // Your notification is the one that matters; send it first.

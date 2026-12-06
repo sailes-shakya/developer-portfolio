@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import ContactForm from "./ContactForm";
+import { Suspense } from "react";
+import QuoteForm from "./QuoteForm";
 import {
   siteConfig,
   featuredWork,
@@ -59,7 +60,7 @@ function Hero() {
       </h1>
 
       <div className="relative flex flex-wrap justify-center gap-3">
-        <Link href="#contact" className="rounded-[14px] bg-ink px-7 py-[18px] text-[17px] font-semibold text-white no-underline hover:bg-black">
+        <Link href="#quote" className="rounded-[14px] bg-ink px-7 py-[18px] text-[17px] font-semibold text-white no-underline hover:bg-black">
           Get a free estimate
         </Link>
         <a
@@ -216,18 +217,27 @@ function Pricing() {
       </div>
       <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-3">
         {plans.map((p) => (
-          <li key={p.title} className={`flex flex-col gap-2.5 rounded-[20px] bg-white p-8 ${p.highlight ? "border-2 border-select" : "border border-line"}`}>
+          <li key={p.title} className={`flex flex-col gap-4 rounded-[20px] bg-white p-8 ${p.highlight ? "border-2 border-select" : "border border-line"}`}>
             <h3 className="m-0 text-2xl font-extrabold tracking-[-0.02em]">{p.title}</h3>
             <p className="m-0 text-base leading-normal text-body-ink">{p.text}</p>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[15px]">
+              {p.includes.map((i) => (
+                <li key={i} className="flex gap-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#23A35A" strokeWidth="2.5" aria-hidden="true" className="mt-0.5 shrink-0"><path d="M5 12l5 5L20 7" /></svg>
+                  {i}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={`/?package=${p.slug}#quote`}
+              className={`mt-auto self-start rounded-[12px] px-5 py-3 text-[16px] font-semibold no-underline ${p.highlight ? "bg-ink text-white hover:bg-black" : "border-[1.5px] border-ink text-ink hover:bg-paper"}`}
+            >
+              Get a quote for this
+            </Link>
           </li>
         ))}
       </ul>
-      <div className="flex flex-wrap items-center gap-5">
-        <Link href="#contact" className="rounded-[14px] bg-ink px-7 py-4 text-[17px] font-semibold text-white no-underline hover:bg-black">
-          Get your fixed quote
-        </Link>
-        <p className="m-0 text-base text-body-ink">You own the app, the code and the store accounts.</p>
-      </div>
+      <p className="m-0 text-base text-body-ink">You own the app, the code and the store accounts.</p>
     </section>
   );
 }
@@ -265,8 +275,14 @@ function Contact() {
             Email me
           </a>
         </div>
-        <div className="mt-6 flex w-full justify-center">
-          <ContactForm />
+        <div className="mt-6 flex w-full flex-col items-center gap-3">
+          <h3 className="m-0 text-2xl font-extrabold text-white">Get a quote</h3>
+          <p className="m-0 mb-4 max-w-[520px] text-[16px] text-[#D4D5D9]">
+            Tell me about your project. I&apos;ll reply with questions or a fixed quote within a day.
+          </p>
+          <Suspense fallback={null}>
+            <QuoteForm />
+          </Suspense>
         </div>
         <p className="m-0 mt-2 text-[15px] text-[#B4B6BC]">
           {siteConfig.email} / {siteConfig.phone} / {siteConfig.location}
