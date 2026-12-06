@@ -29,8 +29,11 @@ export default function Navbar() {
             {l.label}
           </Link>
         ))}
-        <Link href="/#contact" className="rounded-[10px] bg-ink px-4 py-2.5 text-white no-underline hover:bg-black">
+        <Link href="/#contact" className="rounded-[10px] px-4 py-2.5 text-ink no-underline hover:bg-paper">
           Contact
+        </Link>
+        <Link href="/quote" className="rounded-[10px] bg-ink px-4 py-2.5 text-white no-underline hover:bg-black">
+          Get a quote
         </Link>
       </nav>
 
@@ -53,7 +56,7 @@ export default function Navbar() {
           aria-label="Mobile"
           className="absolute left-5 right-5 top-[76px] flex flex-col rounded-2xl border border-line bg-white p-2 shadow-lg md:hidden"
         >
-          {[...links, { href: "/#contact", label: "Contact" }].map((l) => (
+          {[...links, { href: "/#contact", label: "Contact" }, { href: "/quote", label: "Get a quote" }].map((l) => (
             <Link
               key={l.href}
               href={l.href}

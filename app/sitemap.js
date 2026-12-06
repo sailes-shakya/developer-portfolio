@@ -11,6 +11,12 @@ export default function sitemap() {
       priority: 1,
     },
     {
+      url: absoluteUrl("/quote"),
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.9,
+    },
+    {
       url: absoluteUrl("/blog"),
       lastModified,
       changeFrequency: "weekly",

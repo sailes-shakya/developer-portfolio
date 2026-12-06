@@ -1,7 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
-import QuoteForm from "./QuoteForm";
 import PricingPicker from "./PricingPicker";
 import {
   siteConfig,
@@ -61,7 +59,7 @@ function Hero() {
       </h1>
 
       <div className="relative flex flex-wrap justify-center gap-3">
-        <Link href="#quote" className="rounded-[14px] bg-ink px-7 py-[18px] text-[17px] font-semibold text-white no-underline hover:bg-black">
+        <Link href="/quote" className="rounded-[14px] bg-ink px-7 py-[18px] text-[17px] font-semibold text-white no-underline hover:bg-black">
           Get a free estimate
         </Link>
         <a
@@ -245,20 +243,19 @@ function Contact() {
         <h2 id="contact-title" className="m-0 text-[clamp(48px,7vw,96px)] font-extrabold leading-none tracking-[-0.05em] text-white">
           Let&apos;s talk.
         </h2>
-        <p className="m-0 max-w-[520px] text-[19px] leading-normal text-[#D4D5D9]">Tell me about your project below. I reply within a day with questions or a fixed price. WhatsApp is fastest.</p>
+        <p className="m-0 max-w-[520px] text-[19px] leading-normal text-[#D4D5D9]">Tell me about your project and get a fixed price within a day. WhatsApp is fastest.</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-[14px] bg-white px-7 py-[18px] text-[17px] font-semibold text-ink no-underline">
+          <Link href="/quote" className="rounded-[14px] bg-white px-7 py-[18px] text-[17px] font-semibold text-ink no-underline hover:bg-[#E8E8E4]">
+            Get a quote
+          </Link>
+          <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-[14px] border border-[#5B5E66] px-6 py-[17px] text-[17px] font-semibold text-white no-underline hover:border-white">
             <WhatsAppIcon /> WhatsApp me
           </a>
           <a href={`mailto:${siteConfig.email}`} className="rounded-[14px] border border-[#5B5E66] px-6 py-[17px] text-[17px] font-semibold text-white no-underline hover:border-white">
             Email me
           </a>
         </div>
-        <div className="mt-8 flex w-full flex-col items-center">
-          <Suspense fallback={null}>
-            <QuoteForm />
-          </Suspense>
-        </div>
+
         <p className="m-0 mt-2 text-[15px] text-[#B4B6BC]">
           {siteConfig.email} / {siteConfig.phone} / {siteConfig.location}
         </p>

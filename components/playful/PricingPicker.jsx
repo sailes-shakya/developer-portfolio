@@ -55,7 +55,7 @@ export default function PricingPicker() {
 
       <div className="flex flex-wrap items-center gap-5">
         <Link
-          href={`/?package=${current.slug}#quote`}
+          href={`/quote?package=${current.slug}`}
           className="rounded-[14px] bg-ink px-7 py-4 text-[17px] font-semibold text-white no-underline hover:bg-black"
         >
           Continue with {current.title}
