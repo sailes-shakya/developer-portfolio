@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import QuoteForm from "./QuoteForm";
+import PricingPicker from "./PricingPicker";
 import {
   siteConfig,
   featuredWork,
@@ -212,32 +213,10 @@ function Pricing() {
       <div className="flex flex-col gap-3">
         <H2 id="pricing-title">Fixed prices, agreed first</H2>
         <p className="m-0 max-w-[620px] text-lg leading-normal text-body-ink">
-          Every project gets a fixed quote after a free call. Pick a starting point:
+          Every project gets a fixed quote after a free call. Pick the closest package:
         </p>
       </div>
-      <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-3">
-        {plans.map((p) => (
-          <li key={p.title} className={`flex flex-col gap-4 rounded-[20px] bg-white p-8 ${p.highlight ? "border-2 border-select" : "border border-line"}`}>
-            <h3 className="m-0 text-2xl font-extrabold tracking-[-0.02em]">{p.title}</h3>
-            <p className="m-0 text-base leading-normal text-body-ink">{p.text}</p>
-            <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[15px]">
-              {p.includes.map((i) => (
-                <li key={i} className="flex gap-2">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#23A35A" strokeWidth="2.5" aria-hidden="true" className="mt-0.5 shrink-0"><path d="M5 12l5 5L20 7" /></svg>
-                  {i}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href={`/?package=${p.slug}#quote`}
-              className={`mt-auto self-start rounded-[12px] px-5 py-3 text-[16px] font-semibold no-underline ${p.highlight ? "bg-ink text-white hover:bg-black" : "border-[1.5px] border-ink text-ink hover:bg-paper"}`}
-            >
-              Get a quote for this
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <p className="m-0 text-base text-body-ink">You own the app, the code and the store accounts.</p>
+      <PricingPicker />
     </section>
   );
 }
@@ -266,7 +245,7 @@ function Contact() {
         <h2 id="contact-title" className="m-0 text-[clamp(48px,7vw,96px)] font-extrabold leading-none tracking-[-0.05em] text-white">
           Let&apos;s talk.
         </h2>
-        <p className="m-0 max-w-[480px] text-[19px] leading-normal text-[#D4D5D9]">I reply within a day. WhatsApp is fastest.</p>
+        <p className="m-0 max-w-[520px] text-[19px] leading-normal text-[#D4D5D9]">Tell me about your project below. I reply within a day with questions or a fixed price. WhatsApp is fastest.</p>
         <div className="flex flex-wrap justify-center gap-3">
           <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-[14px] bg-white px-7 py-[18px] text-[17px] font-semibold text-ink no-underline">
             <WhatsAppIcon /> WhatsApp me
@@ -275,11 +254,7 @@ function Contact() {
             Email me
           </a>
         </div>
-        <div className="mt-6 flex w-full flex-col items-center gap-3">
-          <h3 className="m-0 text-2xl font-extrabold text-white">Get a quote</h3>
-          <p className="m-0 mb-4 max-w-[520px] text-[16px] text-[#D4D5D9]">
-            Tell me about your project. I&apos;ll reply with questions or a fixed quote within a day.
-          </p>
+        <div className="mt-8 flex w-full flex-col items-center">
           <Suspense fallback={null}>
             <QuoteForm />
           </Suspense>

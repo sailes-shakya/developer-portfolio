@@ -225,7 +225,7 @@ export default function QuoteForm() {
         disabled={status === "sending"}
         className="self-start rounded-[14px] bg-white px-7 py-4 text-[17px] font-semibold text-ink hover:bg-[#E8E8E4] disabled:opacity-70"
       >
-        {status === "sending" ? "Sending…" : "Get my quote"}
+        {status === "sending" ? "Sending…" : "Send project details"}
       </button>
     </form>
   );
