@@ -1,37 +1,43 @@
-import axios from 'axios';
+import axios from "axios";
 import { NextResponse } from "next/server";
 
-export async function POST(request) {
-  const payload = await request.json();
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chat_id = process.env.TELEGRAM_CHAT_ID;
+const clean = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
-  if (!token || !chat_id) {
-    return NextResponse.json({
-      success: false,
-    }, { status: 200 });
-  };
+export async function POST(request) {
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return NextResponse.json({ success: false, message: "Invalid request." }, { status: 400 });
+  }
+
+  const name = clean(payload.name, 120);
+  const contact = clean(payload.contact || payload.email, 200);
+  const message = clean(payload.message, 4000);
+
+  if (!name || !contact || !message) {
+    return NextResponse.json({ success: false, message: "Missing fields." }, { status: 400 });
+  }
+
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+
+  if (!token || !chatId) {
+    return NextResponse.json({ success: false, message: "Contact form is not configured." }, { status: 503 });
+  }
 
   try {
-    const url = `https://api.telegram.org/bot${token}/sendMessage`;
-    const message = `New message from ${payload.name}\n\nEmail: ${payload.email}\n\nMessage:\n ${payload.message}\n\n`;
-
-    const res = await axios.post(url, {
-      text: message,
-      chat_id: process.env.TELEGRAM_CHAT_ID
+    const res = await axios.post(`https://api.telegram.org/bot${token}/sendMessage`, {
+      chat_id: chatId,
+      text: `New project enquiry from ${name}\n\nContact: ${contact}\n\nWhat the app should do:\n${message}`,
     });
 
-    if (res.data.ok) {
-      return NextResponse.json({
-        success: true,
-        message: "Message sent successfully!",
-      }, { status: 200 });
-    };
+    if (res.data?.ok) {
+      return NextResponse.json({ success: true, message: "Message sent." }, { status: 200 });
+    }
+    return NextResponse.json({ success: false, message: "Message sending failed." }, { status: 502 });
   } catch (error) {
-    console.log(error.response.data)
-    return NextResponse.json({
-      message: "Message sending failed!",
-      success: false,
-    }, { status: 500 });
+    console.error("Contact form error:", error?.response?.data || error?.message);
+    return NextResponse.json({ success: false, message: "Message sending failed." }, { status: 500 });
   }
-};
+}

@@ -7,12 +7,12 @@
 /* ─── Tactile Brutalism design tokens ─────────────────────────────────────── */
 
 :root {
-  --color-bg: 244 240 232;
+  --color-bg: 243 243 241;
   --color-surface: 255 255 255;
   --color-surface-elevated: 255 255 255;
   --color-border: 15 23 42;
   --color-shadow: 15 23 42;
-  --color-text-primary: 15 23 42;
+  --color-text-primary: 23 24 27;
   --color-text-secondary: 51 65 85;
   --color-text-muted: 100 116 139;
   --color-accent: 13 148 136;
@@ -309,4 +309,31 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ─── Playful client homepage ─────────────────────────────────────────────── */
+.canvas-dots {
+  background-color: #f3f3f1;
+  background-image: radial-gradient(#d6d6d2 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+:focus-visible {
+  outline: 3px solid #2d5be3;
+  outline-offset: 3px;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary::after {
+  content: "+";
+  float: right;
+  font-weight: 400;
+}
+details[open] > summary::after {
+  content: "\2212";
 }

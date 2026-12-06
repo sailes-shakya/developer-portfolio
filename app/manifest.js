@@ -8,8 +8,8 @@ export default function manifest() {
     description: seoConfig.defaultDescription,
     start_url: "/",
     display: "standalone",
-    background_color: "#070b14",
-    theme_color: "#0d9488",
+    background_color: "#F3F3F1",
+    theme_color: "#17181B",
     lang: "en",
     icons: [
       {

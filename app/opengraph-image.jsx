@@ -8,7 +8,7 @@ export const contentType = "image/png";
 
 export default function OgImage() {
   const title = `${siteConfig.name} — ${seoConfig.jobTitle}`;
-  const subtitle = "Flutter & React Native · Kathmandu, Nepal";
+  const subtitle = "iPhone & Android apps for your business. Lalitpur, Nepal";
 
   return new ImageResponse(
     (
@@ -20,7 +20,7 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "72px",
-          background: "#0f172a",
+          background: "#17181B",
           color: "#f8fafc",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -32,7 +32,7 @@ export default function OgImage() {
           style={{
             marginTop: 24,
             fontSize: 28,
-            color: "#3ee8b5",
+            color: "#FFE27A",
             fontWeight: 600,
           }}
         >

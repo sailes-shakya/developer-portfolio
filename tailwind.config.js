@@ -8,10 +8,17 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ["'Inter Tight Variable'", "system-ui", "sans-serif"],
+        hand: ["Caveat", "cursive"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
+        ink: "#17181B",
+        "body-ink": "#45484F",
+        "muted-ink": "#5B5E66",
+        line: "#E2E2DE",
+        paper: "#F3F3F1",
+        select: "#2D5BE3",
         accent: "rgb(var(--color-accent) / <alpha-value>)",
         surface: "rgb(var(--color-surface) / <alpha-value>)",
         "surface-elevated": "rgb(var(--color-surface-elevated) / <alpha-value>)",

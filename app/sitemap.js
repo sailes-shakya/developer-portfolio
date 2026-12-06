@@ -7,7 +7,7 @@ export default function sitemap() {
     {
       url: seoConfig.siteUrl,
       lastModified,
-      changeFrequency: "weekly",
+      changeFrequency: "monthly",
       priority: 1,
     },
     {
