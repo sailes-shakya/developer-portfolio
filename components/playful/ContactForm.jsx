@@ -15,12 +15,18 @@ export default function ContactForm() {
     const form = new FormData(formEl);
     const payload = {
       name: form.get("name")?.toString().trim(),
-      contact: form.get("contact")?.toString().trim(),
+      email: form.get("email")?.toString().trim(),
+      phone: form.get("phone")?.toString().trim(),
       message: form.get("message")?.toString().trim(),
+      company: form.get("company")?.toString() || "",
     };
 
-    if (!payload.name || !payload.contact || !payload.message) {
-      setError("Fill in your name, a phone or email, and what the app should do.");
+    if (!payload.name || !payload.message) {
+      setError("Fill in your name and what the app should do.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email || "")) {
+      setError("Enter a valid email so I can send you a confirmation.");
       return;
     }
 
@@ -45,21 +51,31 @@ export default function ContactForm() {
   if (status === "sent") {
     return (
       <p role="status" className="rounded-2xl bg-[#202227] p-6 text-left text-lg text-white">
-        Message sent. I&apos;ll reply within a day.
+        Message sent. Check your inbox for a confirmation. I&apos;ll reply within a day.
       </p>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex w-full max-w-[520px] flex-col gap-4 text-left">
+    <form onSubmit={onSubmit} noValidate className="relative flex w-full max-w-[520px] flex-col gap-4 text-left">
       <label className="flex flex-col gap-2 text-[15px] font-semibold text-white">
         Your name
         <input name="name" type="text" autoComplete="name" required className={field} />
       </label>
       <label className="flex flex-col gap-2 text-[15px] font-semibold text-white">
-        Phone, WhatsApp or email
-        <input name="contact" type="text" autoComplete="tel" required className={field} />
+        Email
+        <input name="email" type="email" autoComplete="email" required className={field} />
       </label>
+      <label className="flex flex-col gap-2 text-[15px] font-semibold text-white">
+        Phone or WhatsApp <span className="font-normal text-[#B4B6BC]">(optional)</span>
+        <input name="phone" type="tel" autoComplete="tel" className={field} />
+      </label>
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>
+          Company
+          <input name="company" type="text" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <label className="flex flex-col gap-2 text-[15px] font-semibold text-white">
         What should the app do?
         <textarea name="message" rows={4} required className={`${field} resize-y`} />
